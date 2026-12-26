@@ -1,13 +1,21 @@
 // จุดเริ่มของแอป (จาก template ของ Vite)
 // CP2: สร้าง const queryClient = new QueryClient() นอก component
 //      แล้วครอบ <App /> ด้วย <QueryClientProvider client={queryClient}>
+
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import './index.css'
 import App from './App.tsx'
 
+// สร้าง QueryClient ไว้นอก component
+const queryClient = new QueryClient()
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>
   </StrictMode>,
 )
+
